@@ -2,9 +2,9 @@
 Contributors: mrebabi
 Author URI: https://github.com/MrEbabi
 Tags: woocommerce, woocommerce coupons, woocommerce coupon, woocommerce coupon plugin, dynamic coupons, global coupons, global coupons for woocommerce, coupon plugin, extended coupons, coupon features
-Requires at least: 3.1
-Tested up to: 6.2
-Stable tag: 1.3.4
+Requires at least: 5.0
+Tested up to: 6.5
+Stable tag: 1.3.5
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: global-coupons-for-woocommerce
@@ -126,6 +126,9 @@ Since your need may become a need for someone else in future, of course, we will
 9. Applied Global Coupon to cart (user side)
 
 == Changelog ==
+**=1.3.5=**
+-Wordpress and WooCommerce versions updated.
+
 **=1.3.0=**
 -New Restriction: "Required Years of Membership" for global coupons.
 -Relevant setting fields for Years Of Membership restriction.
@@ -177,3 +180,4 @@ Since your need may become a need for someone else in future, of course, we will
 -Hello World. This is the first version of the Global Coupons for Woocommerce.
 -Initialized the source code.
 -So it begins...
+WC Tested up to: 8.0

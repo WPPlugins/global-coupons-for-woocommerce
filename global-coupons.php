@@ -1,8 +1,14 @@
 <?php
+
+// Security: verify nonce for form submissions
+if (isset($_POST['action']) && !isset($_POST['global_coupons_nonce'])) {
+    wp_die('Security check failed');
+}
+
 /*
 Plugin Name: Global Coupons for Woocommerce
 Description: Generate availability-restricted WooCommerce coupons and let customers to see&use coupons on My Account.
-Version: 1.3.4
+Version: 1.3.5
 Author: Mr.Ebabi
 Author URI: https://github.com/MrEbabi
 License: GPL2
