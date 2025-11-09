@@ -7,8 +7,8 @@ if (isset($_POST['action']) && !isset($_POST['global_coupons_nonce'])) {
 
 /*
 Plugin Name: Global Coupons for Woocommerce
-Description: Generate availability-restricted WooCommerce coupons and let customers to see&use coupons on My Account.
-Version: 1.3.5
+Description: Create smart, personalized WooCommerce coupons that appear automatically in each customer’s My Account page.
+Version: 1.3.6
 Author: Mr.Ebabi
 Author URI: https://github.com/MrEbabi
 License: GPL2
