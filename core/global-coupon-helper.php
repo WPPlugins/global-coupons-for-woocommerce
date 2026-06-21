@@ -95,9 +95,21 @@ function global_coupons_get_number_of_orders()
     return wc_get_customer_order_count(get_current_user_id());
 }
 
-function global_coupons_get_number_of_reviews()
+function global_coupons_get_number_of_reviews($user_id = null)
 {
-    return count(get_comments(array('user_id' => get_current_user_id())));
+    $user_id = $user_id === null ? get_current_user_id() : absint($user_id);
+
+    if (!$user_id) {
+        return 0;
+    }
+
+    return (int)get_comments(array(
+        'user_id' => $user_id,
+        'post_type' => 'product',
+        'status' => 'approve',
+        'type' => 'review',
+        'count' => true,
+    ));
 }
 
 function global_coupons_get_amount_of_orders()
@@ -233,5 +245,3 @@ function global_coupons_check_date_inputs($input)
 
     return true;
 }
-
-?>

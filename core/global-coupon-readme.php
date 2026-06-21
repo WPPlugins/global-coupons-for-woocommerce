@@ -45,5 +45,3 @@ function global_coupons_readme_part_2()
 
     return $content;
 }
-
-?>

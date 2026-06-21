@@ -46,7 +46,6 @@ function global_coupons_my_account_page()
 
         $condition = "";
         $condition_for_user = " - ";
-        $typePercentDisplay = "";
 
         if ($coupon_desc === "Discount For First Order") {
             global_coupons_first_order($coupon_id);
@@ -110,10 +109,31 @@ function global_coupons_my_account_page()
             $applyBtn = "";
 
             if ($isActive) {
-                $applyBtn = "<form method='post'><button class='de-button de-button-anim-1' type='submit' value='" . esc_attr($coupon_apply_text) . "' name='appliedCoupon'>" . esc_html($coupon_apply_text) . "</button></form>";
+                $applyBtn = "<form method='post'>";
+                $applyBtn .= wp_nonce_field(
+                    'global_coupons_apply_coupon',
+                    'global_coupons_apply_nonce',
+                    true,
+                    false
+                );
+                $applyBtn .= "<button class='de-button de-button-anim-1' type='submit' value='" . esc_attr($coupon_apply_text) . "' name='appliedCoupon'>" . esc_html($coupon_apply_text) . "</button></form>";
 
-                if ($_SERVER['REQUEST_METHOD'] === 'POST' && $coupon_apply_text !== "preview" && $coupon_apply_text !== $frontend_settings['empty_cart']) {
-                    $code = sanitize_text_field($_POST['appliedCoupon'] ?? '');
+                $has_valid_nonce = isset($_POST['global_coupons_apply_nonce'])
+                    && wp_verify_nonce(
+                        sanitize_text_field(wp_unslash($_POST['global_coupons_apply_nonce'])),
+                        'global_coupons_apply_coupon'
+                    );
+
+                if (
+                    isset($_SERVER['REQUEST_METHOD'])
+                    && $_SERVER['REQUEST_METHOD'] === 'POST'
+                    && $has_valid_nonce
+                    && $coupon_apply_text !== "preview"
+                    && $coupon_apply_text !== $frontend_settings['empty_cart']
+                ) {
+                    $code = isset($_POST['appliedCoupon'])
+                        ? sanitize_text_field(wp_unslash($_POST['appliedCoupon']))
+                        : '';
                     if ($code && !WC()->cart->get_applied_coupons()) {
                         WC()->cart->apply_coupon($code);
                         wp_safe_redirect(wc_get_cart_url());
@@ -175,13 +195,6 @@ function global_coupons_tab_content()
     echo do_shortcode('[my-account-global-coupons]');
 }
 
-function global_coupons_tab_rewrite_rules()
-{
-    flush_rewrite_rules();
-}
-
-add_action('wp_loaded', 'global_coupons_tab_rewrite_rules');
-
 add_action('woocommerce_account_my-global-coupons_endpoint', 'global_coupons_tab_content');
 
 function global_coupons_my_account_menu_order()
@@ -200,5 +213,3 @@ function global_coupons_my_account_menu_order()
 }
 
 add_filter('woocommerce_account_menu_items', 'global_coupons_my_account_menu_order');
-
-?>

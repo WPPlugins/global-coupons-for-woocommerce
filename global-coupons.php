@@ -2,21 +2,21 @@
 /**
  * Plugin Name: Global Coupons for Woocommerce
  * Description: Create smart, personalized WooCommerce coupons that appear automatically in each customer’s My Account page.
- * Version: 1.4.0
+ * Version: 1.4.1
  * Author: Mr.Ebabi
  * Author URI: https://github.com/MrEbabi
  * License: GPL2
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: global-coupons-for-woocommerce
- * WC requires at least: 2.5
- * WC tested up to: 10.3.6
+ * WC requires at least: 3.0
+ * WC tested up to: 10.8.1
  * WC HPOS compatible: yes
  * WC Blocks: yes
  */
 
 defined('ABSPATH') || exit;
 
-if (!defined('GLOBAL_COUPONS_VERSION')) define('GLOBAL_COUPONS_VERSION', '1.4.0');
+if (!defined('GLOBAL_COUPONS_VERSION')) define('GLOBAL_COUPONS_VERSION', '1.4.1');
 if (!defined('GLOBAL_COUPONS_PLUGIN_FILE')) define('GLOBAL_COUPONS_PLUGIN_FILE', __FILE__);
 if (!defined('GLOBAL_COUPONS_PLUGIN_PATH')) define('GLOBAL_COUPONS_PLUGIN_PATH', plugin_dir_path(__FILE__));
 if (!defined('GLOBAL_COUPONS_PLUGIN_URL')) define('GLOBAL_COUPONS_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -87,6 +87,15 @@ add_action('plugins_loaded', 'global_coupons_init_plugin');
 
 function global_coupons_activate()
 {
+    add_rewrite_endpoint('my-global-coupons', EP_ROOT | EP_PAGES);
+    flush_rewrite_rules();
 }
 
 register_activation_hook(__FILE__, 'global_coupons_activate');
+
+function global_coupons_deactivate()
+{
+    flush_rewrite_rules();
+}
+
+register_deactivation_hook(__FILE__, 'global_coupons_deactivate');

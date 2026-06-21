@@ -3,8 +3,8 @@ Contributors: mrebabi
 Author URI: https://github.com/MrEbabi
 Tags: woocommerce, coupons, dynamic coupons, personalized coupons, coupon rules, conditional coupons, global coupons, coupon visibility, loyalty coupons, advanced coupon management
 Requires at least: 5.0
-Tested up to: 6.9
-Stable tag: 1.4.0
+Tested up to: 7.0
+Stable tag: 1.4.1
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: global-coupons-for-woocommerce
@@ -83,7 +83,7 @@ You can also convert existing WooCommerce coupons into global ones easily.
 == Frequently Asked Questions ==
 
 = Does it work with the latest WooCommerce version? =
-Yes — fully tested with **WordPress 6.9** and **WooCommerce 10.3.6**.
+Yes — fully tested with **WordPress 7.0** and **WooCommerce 10.8.1**.
 
 = Can I still use regular WooCommerce coupons? =
 Yes. Only coupons starting with the prefix **GC_** become Global Coupons.
@@ -110,6 +110,15 @@ Absolutely! Email us at **globalcoupons@mrebabi.com**.
 ---
 
 == Changelog ==
+= 1.4.1 =
+- Tested with WordPress **7.0** and WooCommerce **10.8.1**
+- Added nonce validation to the coupon application form
+- Limited review-based coupon rules to approved WooCommerce product reviews
+- Improved rewrite rule handling to run only during plugin activation and deactivation
+- Updated the minimum required WooCommerce version to 3.0
+- Removed unused code and unnecessary PHP closing tags
+- Updated plugin icon and banner assets
+
 = 1.4.0 =
 - Tested with WordPress **6.9** and WooCommerce **10.3.6**
 - Improved compatibility with new WooCommerce features
@@ -137,9 +146,8 @@ Absolutely! Email us at **globalcoupons@mrebabi.com**.
 ---
 
 == Upgrade Notice ==
-= 1.4.0 =
-Now fully tested and compatible with **WordPress 6.9** and **WooCommerce 10.3.6**.
-Includes stability updates and improved compatibility. Safe to update.
+= 1.4.1 =
+Tested with WordPress **7.0**. Security and performance maintenance update with refreshed plugin assets. Safe to update.
 
 ---
 

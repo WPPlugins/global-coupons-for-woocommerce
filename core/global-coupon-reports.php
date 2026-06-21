@@ -102,5 +102,3 @@ function global_coupons_reports()
 
     return wp_kses_post(ob_get_clean());
 }
-
-?>

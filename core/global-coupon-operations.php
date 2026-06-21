@@ -5,8 +5,7 @@ function global_coupons_necessary_reviews($coupon_id, $count)
     $emails = array();
 
     foreach (global_coupons_get_all_users() as $user) {
-        $reviews = get_comments(array('user_id' => $user->ID));
-        if (count($reviews) >= intval($count)) {
+        if (global_coupons_get_number_of_reviews($user->ID) >= intval($count)) {
             $emails[] = $user->user_email;
         }
     }
@@ -147,5 +146,3 @@ function global_coupons_years_of_membership($coupon_id, $years)
         'post_excerpt' => "Required years of membership: {$years}"
     ));
 }
-
-?>
