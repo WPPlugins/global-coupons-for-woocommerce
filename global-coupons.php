@@ -2,21 +2,21 @@
 /**
  * Plugin Name: Global Coupons for Woocommerce
  * Description: Create smart, personalized WooCommerce coupons that appear automatically in each customer’s My Account page.
- * Version: 1.4.2
+ * Version: 1.4.3
  * Author: Mr.Ebabi
  * Author URI: https://github.com/MrEbabi
  * License: GPL2
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: global-coupons-for-woocommerce
  * WC requires at least: 3.0
- * WC tested up to: 11.2.1
+ * WC tested up to: 11.3.0
  * WC HPOS compatible: yes
  * WC Blocks: yes
  */
 
 defined('ABSPATH') || exit;
 
-if (!defined('GLOBAL_COUPONS_VERSION')) define('GLOBAL_COUPONS_VERSION', '1.4.2');
+if (!defined('GLOBAL_COUPONS_VERSION')) define('GLOBAL_COUPONS_VERSION', '1.4.3');
 if (!defined('GLOBAL_COUPONS_PLUGIN_FILE')) define('GLOBAL_COUPONS_PLUGIN_FILE', __FILE__);
 if (!defined('GLOBAL_COUPONS_PLUGIN_PATH')) define('GLOBAL_COUPONS_PLUGIN_PATH', plugin_dir_path(__FILE__));
 if (!defined('GLOBAL_COUPONS_PLUGIN_URL')) define('GLOBAL_COUPONS_PLUGIN_URL', plugin_dir_url(__FILE__));

@@ -3,8 +3,8 @@ Contributors: mrebabi
 Author URI: https://github.com/MrEbabi
 Tags: woocommerce, coupons, dynamic coupons, personalized coupons, coupon rules, conditional coupons, global coupons, coupon visibility, loyalty coupons, advanced coupon management
 Requires at least: 5.0
-Tested up to: 7.1.3
-Stable tag: 1.4.2
+Tested up to: 7.1.5
+Stable tag: 1.4.3
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: global-coupons-for-woocommerce
@@ -83,7 +83,7 @@ You can also convert existing WooCommerce coupons into global ones easily.
 == Frequently Asked Questions ==
 
 = Does it work with the latest WooCommerce version? =
-Compatibility information is updated for **WordPress 7.1.3** and **WooCommerce 11.2.1**.
+Compatibility information is updated for **WordPress 7.1.5** and **WooCommerce 11.3.0**.
 
 = Can I still use regular WooCommerce coupons? =
 Yes. Only coupons starting with the prefix **GC_** become Global Coupons.
@@ -110,6 +110,9 @@ Absolutely! Email us at **globalcoupons@mrebabi.com**.
 ---
 
 == Changelog ==
+= 1.4.3 =
+- Updated compatibility information for WordPress **7.1.5** and WooCommerce **11.3.0**
+
 = 1.4.2 =
 - Updated compatibility information for WordPress **7.1.3** and WooCommerce **11.2.1**
 
@@ -149,8 +152,8 @@ Absolutely! Email us at **globalcoupons@mrebabi.com**.
 ---
 
 == Upgrade Notice ==
-= 1.4.2 =
-Updated compatibility information for WordPress **7.1.3** and WooCommerce **11.2.1**.
+= 1.4.3 =
+Updated compatibility information for WordPress **7.1.5** and WooCommerce **11.3.0**.
 
 ---
 
